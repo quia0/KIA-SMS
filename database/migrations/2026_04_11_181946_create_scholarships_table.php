@@ -1,0 +1,23 @@
+<?php
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+return new class extends Migration {
+    public function up(): void {
+        Schema::create('scholarships', function (Blueprint $table) {
+            $table->id();
+            $table->string('name');
+            $table->text('description');
+            $table->string('provider');
+            $table->decimal('amount', 10, 2)->nullable();
+            $table->decimal('min_gpa', 4, 2)->default(0);
+            $table->string('course_requirement')->nullable();
+            $table->integer('slots')->default(0);
+            $table->date('deadline');
+            $table->enum('status', ['open', 'closed'])->default('open');
+            $table->text('requirements_notes')->nullable();
+            $table->timestamps();
+        });
+    }
+    public function down(): void { Schema::dropIfExists('scholarships'); }
+};

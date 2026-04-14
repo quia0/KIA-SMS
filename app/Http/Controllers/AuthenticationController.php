@@ -8,7 +8,6 @@ use Illuminate\Support\Facades\Hash;
 
 class AuthenticationController extends Controller
 {
-
     public function register(Request $request){
         $request->validate([
             'first_name' => ['required', 'string', 'max:255'],
@@ -19,17 +18,22 @@ class AuthenticationController extends Controller
             'confirm_password' => ['required', 'same:password'],
         ]);
 
+        $name = trim($request->first_name . ' ' . $request->middle_name . ' ' . $request->last_name);
+
         $user = User::create([
-            'first_name' => $request->first_name,
-            'middle_name' => $request->middle_name,
-            'last_name' => $request->last_name,
+            'name' => $name,
             'email' => $request->email,
             'password' => Hash::make($request->password),
-            'role_id' => 3, // Teacher
-            'user_status_id' => 1, // Active
+            'role' => 'student',
         ]);
 
-        return response()->json(['message' => 'User created succesfully!', 'user' => $user]);
+        $token = $user->createToken('auth_token')->plainTextToken;
+
+        return response()->json([
+            'message' => 'User created successfully!',
+            'token' => $token,
+            'user' => $user
+        ], 201);
     }
 
     public function login(Request $request){
@@ -46,12 +50,16 @@ class AuthenticationController extends Controller
 
         $token = $user->createToken('auth_token')->plainTextToken;
 
-        return response()->json(['message' => 'User logged in succesfully!', 'user' => $user, 'token' => $token]);
+        return response()->json([
+            'message' => 'User logged in successfully!',
+            'token' => $token,
+            'user' => $user
+        ]);
     }
 
     public function logout(Request $request){
         $request->user()->tokens()->delete();
 
-        return response()->json(['message' => 'User logged out succesfully!']);
+        return response()->json(['message' => 'User logged out successfully!']);
     }
 }

@@ -1,0 +1,1 @@
+<?php namespace App\Http\Controllers\Student; use App\Http\Controllers\Controller; use App\Models\ScholarNotification; class NotificationController extends Controller { public function index() { $notifications = ScholarNotification::where('user_id', auth()->id())->latest()->get(); return view('student.notifications.index', compact('notifications')); } }
