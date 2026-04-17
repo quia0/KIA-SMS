@@ -9,20 +9,15 @@ return new class extends Migration
     /**
      * Run the migrations.
      */
-    public function up(): void
-    {
-        Schema::table('applications', function (Blueprint $table) {
-            //
-        });
-    }
+   public function up(): void {
+    Schema::table('applications', function (Blueprint $table) {
+        $table->string('document_path')->nullable()->after('essay');
+    });
+}
 
-    /**
-     * Reverse the migrations.
-     */
-    public function down(): void
-    {
-        Schema::table('applications', function (Blueprint $table) {
-            //
-        });
-    }
+public function down(): void {
+    Schema::table('applications', function (Blueprint $table) {
+        $table->dropColumn('document_path');
+    });
+}
 };
